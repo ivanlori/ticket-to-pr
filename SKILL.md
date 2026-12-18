@@ -23,6 +23,9 @@ Follow red, green, refactor. Use the project's existing test framework and conve
 - **Green**: write the smallest change that makes the test pass. No unrelated refactors. Run the full relevant test suite to check nothing else broke.
 - **Refactor**: clean up only the code you touched, keeping all tests green.
 - Repeat the cycle for each distinct behavior or acceptance criterion.
+- **Keep the change minimal**: touch only what the issue requires, reuse existing patterns and utilities, and avoid drive-by refactors, renames, formatting churn or new dependencies.
+- **Architecture decisions go to the user**: if the fix needs a choice that goes beyond a local change (a new module or abstraction, a data model or API change, a new dependency, changing a shared pattern, or several viable approaches), STOP before implementing and ask. Present 2-3 options, each with pros and cons, give your recommendation in one line, and wait for the answer. Never decide these silently. Purely local choices don't need a prompt.
+- **Existing patterns that look wrong**: if an existing pattern or utility you would normally reuse looks incorrect or outdated and a better practice exists, don't silently follow it and don't silently replace it. Ask the user: present keeping the existing pattern vs adopting the better practice, with pros and cons (consistency, scope, risk), give your recommendation in one line, and wait for the answer.
 - Also run the project's lint/typecheck and fix failures you caused.
 - Commit in logical, small commits with messages prefixed by the issue key (test commit first, then the fix).
 - If the code can't reasonably be unit-tested (e.g. pure config, styling, or no test setup exists), say so explicitly in the PR instead of silently skipping tests. Add the nearest feasible test (integration or component) when possible.
