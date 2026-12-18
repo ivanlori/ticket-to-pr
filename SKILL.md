@@ -70,9 +70,6 @@ Follow red, green, refactor. Use the project's existing test framework and conve
 ## 8. Report
 - Reply with the PR link(s), the assignee and labels applied, the Jira status change, and anything skipped or needing human attention. Keep it to a few lines.
 
-## 9. Compact
-- As the very last step, after the report, run the `/compact` command to compact the conversation context.
-
 ## Guardrails
 - Don't force-push shared branches or merge PRs.
 - If tests can't run or fail for pre-existing reasons, say so in the PR instead of hiding it.
